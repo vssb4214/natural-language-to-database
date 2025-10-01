@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent - Natural Language to SQL</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 100px;
+        }
+        input[type="number"] {
+            width: 100px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .examples {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .examples h3 {
+            margin-top: 0;
+            color: #495057;
+        }
+        .examples ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .examples li {
+            margin-bottom: 5px;
+            color: #6c757d;
+        }
+        .nav {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .nav a {
+            color: #007bff;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 8px 16px;
+            border-radius: 5px;
+            background-color: #e9ecef;
+        }
+        .nav a:hover {
+            background-color: #dee2e6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI Agent - Natural Language to SQL</h1>
+        
+        <div class="nav">
+            <a href="/">Home</a>
+            <a href="/schema">Database Schema</a>
+            <a href="/health">Health Check</a>
+        </div>
+        
+        <form method="post" action="/query">
+            <div class="form-group">
+                <label for="query">Enter your natural language query:</label>
+                <textarea 
+                    id="query" 
+                    name="query" 
+                    placeholder="Example: Show me all movies from 1994 with rating above 8.0"
+                    required
+                ></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="max_results">Maximum results:</label>
+                <input type="number" id="max_results" name="max_results" value="100" min="1" max="1000">
+            </div>
+            
+            <button type="submit">Execute Query</button>
+        </form>
+        
+        <div class="examples">
+            <h3>Example Queries:</h3>
+            <ul>
+                <li>Show me all movies</li>
+                <li>Find movies from 1994</li>
+                <li>Show me the highest rated movies</li>
+                <li>What are the most profitable movies?</li>
+                <li>Find movies directed by Christopher Nolan</li>
+                <li>Show me movies with budget over 100 million</li>
+                <li>Find the longest movies</li>
+                <li>Show me crime movies from the 1990s</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
